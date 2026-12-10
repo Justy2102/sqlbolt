@@ -1,3 +1,4 @@
+LESSON 1
 -- Lesson 1, Exercise 1: Find the title of each film
   SELECT title FROM movies;
 
@@ -13,6 +14,7 @@
 -- Lesson 1, Exercise 5: Find all the information about each film
   SELECT * FROM movies;
 
+LESSON 2
 -- Lesson 2, Exercise 1: Find the movie with a row id of 6
   SELECT title 
   FROM movies
@@ -33,6 +35,7 @@
   FROM movies
   WHERE Id <= 5;
 
+LESSON 3
 -- Lesson 3, Exercise 1: Find all the Toy Story movies
   SELECT title 
   FROM movies
@@ -52,7 +55,8 @@
   SELECT * 
   FROM movies 
   WHERE Title LIKE "WALL-%";
-  
+
+LESSON 4
 -- Lesson 4, Exercise 1: List all directors of Pixar movies (alphabetically), without duplicates
   SELECT DISTINCT director 
   FROM movies
@@ -76,6 +80,7 @@
   ORDER BY title ASC
   LIMIT 5 OFFSET 5;
 
+LESSON 5
 -- Lesson 5: Review, Exercise 1: List all the Canadian cities and their populations
   SELECT city, population 
   FROM north_american_cities
@@ -106,6 +111,7 @@
   ORDER BY population DESC
   LIMIT 2 OFFSET 2;
 
+LESSON 6
 -- Lesson 6: Exercise 1: Find the domestic and international sales for each movie
   SELECT title, domestic_sales, international_sales 
   FROM movies
@@ -126,7 +132,8 @@
     ON movies.Id = Boxoffice.Movie_Id
   ORDER BY rating DESC;
 
-Lesson 7: Exercise 1: Find the list of all buildings that have employees
+LESSON 7
+-- Lesson 7: Exercise 1: Find the list of all buildings that have employees
   SELECT DISTINCT building 
   FROM employees;
 
@@ -140,7 +147,7 @@ Lesson 7: Exercise 2: Find the list of all buildings and their capacity
   LEFT JOIN employees
     ON building_name = building;
 
-
+LESSON 8
 -- Lesson 8: Exercise 1: Find the name and role of all employees who have not been assigned to a building
   SELECT name, role 
   FROM employees
@@ -152,7 +159,7 @@ Lesson 7: Exercise 2: Find the list of all buildings and their capacity
     on buildings.building_name = employees.building
   WHERE role IS NULL;
 
-  
+LESSON 9
 -- Lesson 9: Exercise 1: List all movies and their combined sales in millions of dollars
   SELECT title, (domestic_sales + international_sales)/1000000 AS Total_sales
   FROM movies
@@ -170,6 +177,7 @@ Lesson 7: Exercise 2: Find the list of all buildings and their capacity
   FROM Movies 
   WHERE year % 2 = 0;
 
+LESSON 10
 -- Lesson 10: Exercise 1: Find the longest time that an employee has been at the studio
   SELECT building, MAX(years_employed) 
   FROM employees;
@@ -183,7 +191,8 @@ Lesson 7: Exercise 2: Find the list of all buildings and their capacity
   SELECT DISTINCT building, SUM(years_employed) 
   FROM employees
   GROUP BY building;
-  
+
+LESSON 11
 -- Lesson 11: Exercise 1: Find the number of Artists in the studio (without a HAVING clause)
   SELECT role, COUNT(role) AS Total 
   FROM employees
@@ -199,6 +208,7 @@ Lesson 7: Exercise 2: Find the list of all buildings and their capacity
   FROM employees
   WHERE role = "Engineer";
 
+LESSON 12
 -- Lesson 12: Exercise 1: Find the number of movies each director has directed
   SELECT director, COUNT(title) 
   FROM movies
