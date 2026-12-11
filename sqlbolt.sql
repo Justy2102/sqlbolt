@@ -221,20 +221,72 @@ LESSON 12
     ON movies.Id = Boxoffice.movie_Id
   GROUP BY director;
 
+LESSON 13
+-- Lesson 13: Excercise 1: Add the studio's new production, Toy Story 4 to the list of movies (you can use any director)
+  INSERT INTO Movies
+  (id, title, director, year, Length_minutes)
+  VALUES (15, "Toy Story 4", "John Lasseter", 2025, 120)
 
+-- Lesson 13: Excercise 2: Toy Story 4 has been released to critical acclaim! It had a rating of 8.7, and made 340 million domestically and 270 million internationally. Add the record to the BoxOffice table.
+  INSERT INTO BoxOffice
+  (movie_id, rating, domestic_sales, international_sales)
+  VALUES (15, 8.7, 340000000, 270000000)
 
+LESSON 14
+-- Lesson 14: Excercise 1: The director for A Bug's Life is incorrect, it was actually directed by John Lasseter
+  UPDATE movies 
+  SET director = "John Lasseter"
+  WHERE title = "A Bug's Life"
 
+-- Lesson 14: Excercise 2: The year that Toy Story 2 was released is incorrect, it was actually released in 1999
+  UPDATE movies 
+  SET year = "1999"
+  WHERE title = "Toy Story 2"
 
+-- Lesson 14: Excercise 3: Both the title and director for Toy Story 8 is incorrect! The title should be "Toy Story 3" and it was directed by Lee Unkrich
+  UPDATE movies 
+  SET title = "Toy Story 3", director = "Lee Unkrich"
+  WHERE id = "11"
 
+LESSON 15 
+-- Lesson 15: Excercise 1: This database is getting too big, lets remove all movies that were released before 2005.
+  DELETE FROM movies
+  where year < 2005;
 
+-- Lesson 15: Excercise 2: Andrew Stanton has also left the studio, so please remove all movies directed by him.
+  DELETE FROM movies
+  where director = "Andrew Stanton";
 
+LESSON 16
+-- Lesson 16: Excercise 1: 
+Create a new table named Database with the following columns:
+– Name A string (text) describing the name of the database
+– Version A number (floating point) of the latest version of this database
+– Download_count An integer count of the number of times this database was downloaded
 
+This table has no constraints.
 
+  CREATE TABLE Database (
+   Name STRING,
+   Version FLOAT,
+   Download_count INTEGER);
 
+LESSON 17
+-- Lesson 17: Excercise 1: Add a column named Aspect_ratio with a FLOAT data type to store the aspect-ratio each movie was released in.
+   ALTER TABLE movies
+   ADD Aspect_Ratio FLOAT
 
+-- Lesson 17: Excercise 2: Add another column named Language with a TEXT data type to store the language that the movie was released in. Ensure that the default for this language is English.
+   ALTER TABLE movies
+   ADD Language TEXT 
+   DEFAULT English
 
+LESSON 18
+-- Lesson 18: Excercise 1: We've sadly reached the end of our lessons, lets clean up by removing the Movies table
+  DROP TABLE IF EXISTS Movies
 
-
+-- Lesson 18: Excercise 2: And drop the BoxOffice table as well
+  DROP TABLE IF EXISTS Boxoffice
 
 
 
